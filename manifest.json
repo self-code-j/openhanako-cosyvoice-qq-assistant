@@ -1,0 +1,107 @@
+{
+  "manifestVersion": 1,
+  "id": "hana-cosyvoice-tts",
+  "name": "OpenHanako CosyVoice QQ Voice Assistant",
+  "version": "0.6.0",
+  "description": "基于 OpenHanako 与阿里云 CosyVoice，通过 HanaAgent Bridge 发送 QQ 原生语音消息。",
+  "minAppVersion": "0.310.1",
+  "contributes": {
+    "configuration": {
+      "properties": {
+        "apiKey": {
+          "type": "string",
+          "title": "阿里云百炼 API Key",
+          "description": "华北 2（北京）地域的 DashScope API Key。也可通过 DASHSCOPE_API_KEY 环境变量提供。",
+          "sensitive": true,
+          "ui": {
+            "control": "password"
+          }
+        },
+        "voiceId": {
+          "type": "string",
+          "title": "复刻音色 ID",
+          "description": "创建 CosyVoice 复刻音色后返回的 voice_id。插件会从 ID 前缀自动识别绑定模型。"
+        },
+        "defaultInstruction": {
+          "type": "string",
+          "title": "默认语气指令",
+          "description": "关闭自动语气或自动分析失败时使用；CosyVoice 限制不超过 100 字符。",
+          "default": "亲近自然，温柔活泼，像和熟悉的人聊天；停顿自然，避免播音腔和夸张表演。"
+        },
+        "autoInstruction": {
+          "type": "boolean",
+          "title": "根据上下文自动生成语气",
+          "description": "每次合成前读取最近对话和本次文本，用 HanaAgent 的实用模型自由设计自然的情绪、节奏、停顿与语速。",
+          "default": true
+        },
+        "contextMessageCount": {
+          "type": "integer",
+          "title": "分析最近消息数",
+          "description": "建议 4 到 8 条；数量越多，额外文本模型调用的输入越长。",
+          "default": 6
+        },
+        "instructionTimeoutMs": {
+          "type": "integer",
+          "title": "语气分析超时（毫秒）",
+          "description": "超时后直接使用默认语气，不阻塞语音回复。",
+          "default": 8000
+        },
+        "language": {
+          "type": "string",
+          "title": "默认语言",
+          "default": "zh",
+          "enum": [
+            "zh",
+            "en",
+            "ja",
+            "ko"
+          ]
+        },
+        "rate": {
+          "type": "number",
+          "title": "默认语速",
+          "description": "范围 0.5 到 2.0，建议 1.0。",
+          "default": 1
+        },
+        "pitch": {
+          "type": "number",
+          "title": "默认音调",
+          "description": "范围 0.5 到 2.0，建议 1.0。",
+          "default": 1
+        },
+        "volume": {
+          "type": "integer",
+          "title": "默认音量",
+          "description": "范围 0 到 100。",
+          "default": 50
+        },
+        "maxTextLength": {
+          "type": "integer",
+          "title": "单条语音最大字符数",
+          "description": "硬限制。默认 25 字，超过时拒绝合成并要求 Agent 先压缩。",
+          "default": 25
+        }
+      }
+    }
+  },
+  "dev": {
+    "scenarios": [
+      {
+        "id": "missing-config",
+        "steps": [
+          {
+            "invokeTool": {
+              "name": "speak",
+              "input": {
+                "text": "你好。"
+              }
+            }
+          },
+          {
+            "expectToolText": "请先配置"
+          }
+        ]
+      }
+    ]
+  }
+}
